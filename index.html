@@ -113,13 +113,13 @@ ol button.done b{background:var(--ink);color:var(--bg)}
  <section class="stage" id="stage">
   <div class="left">
    <div class="court">
-    <svg id="cv" viewBox="-6 -20 162 130" role="img" aria-label="전술 애니메이션 코트">
+    <svg id="cv" viewBox="-10 -20 170 130" role="img" aria-label="전술 애니메이션 코트">
      <defs>
       <pattern id="wood" width="7" height="140" patternUnits="userSpaceOnUse"><rect width="7" height="140" fill="#dfae74"/><rect x="2" width="1.8" height="140" fill="#e7bb83" opacity=".7"/><rect x="6.6" width=".4" height="140" fill="#b07d49" opacity=".55"/></pattern>
       <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.4" markerHeight="4.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
       <marker id="ahr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.8" markerHeight="3.8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d42a3c"/></marker>
      </defs>
-     <rect x="-6" y="-20" width="162" height="130" fill="#17457e"/>
+     <rect x="-10" y="-20" width="170" height="130" fill="#17457e"/>
      <rect width="150" height="112" fill="url(#wood)"/>
      <rect x="50.5" width="49" height="58" fill="#1f5aa6"/>
      <g fill="none" stroke="#fff" stroke-width=".7">
@@ -178,34 +178,106 @@ ol button.done b{background:var(--ink);color:var(--bg)}
 {
 const BK=[75,16];
 const WS={o:{3:[108,-7],5:[104,24],2:[104,58],4:[46,24],1:[46,58]},b:3};
+const SS={o:{3:[153,56],1:[100,68],5:[106,28],4:[46,64],2:[5,10]},b:3};
+const SEOK=[
+ {t:'세팅 · 1번 탑으로',d:'오른쪽 사이드라인에서 3번이 공을 넣는다. 1번은 탑으로 올라와 받을 준비. 반대편 X2·X4는 안쪽으로 처져 있다.',m:{1:[96,88]},dx:{2:[30,22],4:[56,50]}},
+ {t:'인바운드 → 1번',d:'3번이 탑의 1번에게 공을 넣는다.',pass:[3,1]},
+ {t:'3번 코트 안으로',d:'3번은 패스하자마자 코트 안 윙으로 들어온다. X3가 따라 들어온다.',m:{3:[138,62]}},
+ {t:'5번 백스크린',d:'5번이 블록에서 올라와 X3 등 뒤(골대 쪽)에 스크린. X3는 1번이 3번에게 다시 주지 못하게 패스 길을 막고 있다.',m:{5:[122,61]},dx:{3:[128,68]},scr:[5,3]},
+ {t:'3번 골밑 컷',d:'3번은 5번 어깨를 스치며 바로 골밑으로. X3는 5번 몸에 걸려 따라가지 못한다.',m:{3:[94,26]},scr:[5,3],dx:{3:[127,66]}},
+ {t:'1번 → 3번',d:'탑의 1번이 골밑으로 들어가는 3번에게 패스.',pass:[1,3],dx:{3:[104,52,114,80]}}
+];
+const JS={o:{1:[75,92],4:[50,84],5:[100,84],2:[145,10],3:[5,10]},b:1};
+const FS={o:{1:[75,92],2:[126,66],3:[24,66],4:[48,60],5:[104,26]},b:1};
+const NS={o:{1:[75,92],2:[128,62],3:[22,62],4:[145,12],5:[46,24]},b:1};
 const OFF=[
  {id:'wang',name:'왕',tag:'엔드라인 3점',opts:[
-  {id:'wang-1',name:'3-1 센터 연결',start:WS,dk:[3],intro:'엔드라인 인바운드. 3번이 공을 넣고, 볼 쪽에 5번(블록)·2번(엘보), 반대쪽에 4번·1번이 박스로 선다.',
+  {id:'wang-1',name:'3-1 센터 연결',dk:[3],start:WS,intro:'엔드라인 인바운드. 3번이 공을 넣고, 볼 쪽에 5번(블록)·2번(엘보), 반대쪽에 4번·1번이 박스로 선다.',
    steps:[
     {t:'세팅 · 5번 숏코너 플래시',d:'5번은 숏코너로 빠지며 공 받을 준비. 2번은 윙으로 빠져 공간을 만들고, 1번은 탑 세이프티, 4번은 반대편 숏코너.',m:{5:[120,16],2:[128,68],1:[75,92],4:[28,14]}},
     {t:'인바운드 → 5번',d:'3번이 숏코너의 5번에게 공을 넣는다.',pass:[3,5]},
-    {t:'5번 스크린 세팅',d:'공을 받은 5번이 3번 수비(X3) 옆에 몸을 붙여, X3가 코너로 따라가는 길을 막는다.',m:{5:[111,8]},scr:[5,3]},
+    {t:'5번 스크린 세팅',d:'공을 받은 5번이 3번 수비(X3) 옆에 몸을 붙여, X3가 코너로 따라가는 길을 막는다. X5는 골밑으로 처진다.',m:{5:[111,8]},scr:[5,3],dx:{5:[96,24]}},
     {t:'3번 코너 · 5번 볼 전달',d:'3번은 바로 코너로 뛰고, X3는 5번 몸에 걸려 따라가지 못한다. 5번은 스크린 건 상태 그대로 3번에게 볼.',m:{3:[145,9,126,-4]},scr:[5,3],pass:[5,3],dx:{3:[102.5,5]},mk:[145,9,'사이드 90도']},
     {t:'3점 슛',d:'X3가 5번을 돌아 늦게 따라오는 사이 3번 캐치 앤 슛.',shot:3,dx:{3:[132,14,100,30]}}
    ],
    pts:['5번: 공을 받으면 3번 수비 쪽으로 몸을 붙여 스크린, 스크린 건 상태 그대로 3번에게 볼.','3번: 패스하자마자 5번 뒤로 바로 코너. 5번 몸에 수비가 걸리게 스치듯 지나간다.','2번은 윙에서 코너 자리를 비워주고, 1번은 탑에서 역습 대비.']},
-  {id:'wang-2',name:'3-2 센터 막힐 때',start:WS,dk:[3,5],intro:'3-1과 같은 대형. 5번에게 가는 패스가 막혔을 때 쓰는 두 번째 옵션.',
+  {id:'wang-2',name:'3-2 센터 막힐 때',dk:[3],start:WS,intro:'3-1과 같은 대형. 5번에게 가는 패스가 막혔을 때 쓰는 두 번째 옵션.',
    steps:[
-    {t:'5번 플래시 · 막힘',d:'5번이 숏코너로 플래시하지만 수비가 앞을 막아 패스 길이 없다.',m:{5:[120,16],1:[75,92],4:[28,14]},deny:[5]},
-    {t:'5번 45도로 · 2번 사이드로',d:'막힌 5번은 바로 3점 라인 45도로 올라가고, 2번은 엘보에서 사이드로 빠진다.',m:{5:[126,68],2:[145,30]},mk:[[126,68,'45도'],[145,30,'사이드']]},
+    {t:'5번 플래시 · 막힘',d:'5번이 숏코너로 플래시하지만 수비가 앞을 막아 패스 길이 없다.',m:{5:[120,16],1:[75,92],4:[28,14]},dx:{5:[117,8,104,8]}},
+    {t:'5번 45도로 · 2번 사이드로',d:'막힌 5번은 바로 3점 라인 45도로 올라가고, 2번은 엘보에서 사이드로 빠진다.',m:{5:[126,68,112,44],2:[145,30,140,66]},dx:{5:[121,61],2:[137,28,134,62]},mk:[[126,68,'45도'],[145,30,'사이드']]},
     {t:'인바운드 → 2번',d:'3번이 사이드의 2번에게 공을 넣는다.',pass:[3,2]},
     {t:'2번 → 5번 (45도)',d:'2번이 45도의 5번에게 다시 패스.',pass:[2,5]},
-    {t:'2번 스윙 스크린 세팅',d:'2번이 내려가 3번 앞 수비(X3) 옆에 몸을 붙여 스크린을 건다.',m:{2:[111,8]},scr:[2,3]},
+    {t:'2번 스윙 스크린 세팅',d:'2번이 내려가 3번 앞 수비(X3) 옆에 몸을 붙여 스크린을 건다. X2는 골밑으로 처진다.',m:{2:[111,8]},scr:[2,3],dx:{2:[98,24]}},
     {t:'3번 코너 · 2번이 X3 끌고 감',d:'3번은 바로 코너로 뛰고, 2번은 X3를 밀면서 반대쪽으로 끌고 간다. X3는 3번을 따라가지 못한다.',m:{3:[145,9,128,-2],2:[97,10]},scr:[2,3],dx:{3:[88,6]},mk:[145,9,'사이드 90도']},
     {t:'5번 → 3번 · 2번 반대 코너로',d:'45도의 5번이 코너의 3번에게 패스. 2번은 X3 밑으로 빠져 베이스라인을 따라 반대 코너로.',m:{2:[60,6,84,26]},pass:[5,3],mk:[5,10,'반대 코너']},
-    {t:'3점 슛',d:'X3가 뒤늦게 따라오는 사이 3번 캐치 앤 슛. 2번은 반대 코너에 도착.',m:{2:[5,10,30,0]},shot:3,dx:{3:[128,14]},mk:[5,10,'반대 코너']}
+    {t:'3점 슛',d:'X3가 뒤늦게 따라오는 사이 3번 캐치 앤 슛. 2번은 반대 코너에 도착.',m:{2:[5,10,30,0]},shot:3,dx:{3:[128,14],2:[54,18]},mk:[5,10,'반대 코너']}
    ],
    pts:['5번이 막히면 기다리지 말고 바로 3점 라인 45도로. 5초 바이얼레이션 주의.','2번: 사이드에서 공을 받으면 바로 45도 5번에게. 그다음 X3 옆에 붙어 스윙 스크린, X3를 밀면서 베이스라인 따라 반대 코너로.','3번은 2번 스크린이 걸리는 순간 코너로 뛴다. 5번은 45도에서 바로 3번에게.']}
  ]},
- {id:'seok',name:'석',tag:'사이드라인'},
- {id:'jumeok',name:'주먹'},
- {id:'one',name:'1번'},
- {id:'jin',name:'진'}
+ {id:'seok',name:'석',tag:'사이드라인',opts:[
+  {id:'seok-1',name:'석-1 레이업',dk:[3],start:SS,intro:'오른쪽 사이드라인 인바운드. 3번이 공을 넣고 1번은 탑 쪽, 5번은 볼 쪽 블록, 반대편에 4번(엘보)·2번(사이드 90도).',
+   steps:[...SEOK,
+    {t:'레이업',d:'3번이 받자마자 레이업. 반대편 수비가 늦으면 그대로 득점.',shot:3,say:'레이업!',dx:{3:[100,38]}}
+   ],
+   pts:['3번: 패스 넣고 바로 윙으로 들어와 X3를 끌고 나온다. 5번 스크린이 걸리는 순간 골밑으로.','5번: X3 등 뒤(골대 쪽)에 스크린. 3번이 내 어깨를 스치고 지나가게.','1번: 탑에서 받고 3번이 5번을 지나는 순간 바로 골밑으로 패스.','반대편 수비가 막으러 오면 석-2(킥아웃)로.']},
+  {id:'seok-2',name:'석-2 킥아웃',dk:[3,2],start:SS,intro:'석-1과 같은 동선. 3번이 골밑에서 받았을 때 반대편 수비가 막으러 오면 반대편 사이드 3점으로 킥아웃.',
+   steps:[...SEOK,
+    {t:'반대편 수비 헬프',d:'골밑을 막으려고 반대편 X2가 3번 앞으로 온다. 이제 반대편 사이드 90도의 2번이 빈다.',dx:{2:[84,30]}},
+    {t:'킥아웃 → 2번',d:'3번이 반대편 사이드 90도의 2번에게 킥아웃 패스.',pass:[3,2],mk:[5,10,'사이드 90도']},
+    {t:'3점 슛',d:'X2가 뒤늦게 돌아오는 사이 2번 캐치 앤 슛.',shot:2,dx:{2:[18,16]},mk:[5,10,'사이드 90도']}
+   ],
+   pts:['동선은 석-1과 같다. 3번이 받는 순간 반대편 수비가 오는지 본다.','2번: 반대편 사이드 90도에서 발 맞춰 슛 준비. 내 수비가 안으로 들어가면 내가 빈다.','3번: 막히면 억지로 올라가지 말고 바로 반대편으로 킥아웃.']}
+ ]},
+ {id:'jin',name:'진',tag:'탑 3인 스크린',opts:[
+  {id:'jin-1',name:'진',dk:[1],start:JS,intro:'탑에 1번(가운데)·4번(왼쪽)·5번(오른쪽) 세 명, 2번·3번은 양쪽 사이드 90도. 스페인 픽앤롤처럼 탑 세 명이 서로 스크린을 걸어 1번 3점을 만든다.',
+   steps:[
+    {t:'5번 45도로 · 1→5',d:'5번이 살짝 오른쪽 45도 3점 라인으로 나오고, 1번이 5번에게 패스.',m:{5:[122,68]},pass:[1,5],mk:[122,68,'45도']},
+    {t:'4번 스크린 세팅',d:'4번이 1번 수비(X1) 옆에 붙어 스크린.',m:{4:[66,88]},dx:{4:[60,62]},scr:[4,1]},
+    {t:'1번 반대편으로',d:'1번은 4번 스크린을 돌아 반대편(왼쪽) 45도로. X1은 4번에 걸린다.',m:{1:[26,66,56,107]},scr:[4,1],dx:{1:[74,84]},mk:[26,66,'45도']},
+    {t:'4번 → 5번 스크린',d:'4번이 바로 X5에게 두 번째 스크린. X1은 1번 쪽으로 돌아가려 한다.',m:{4:[111,68,84,100]},scr:[4,5],dx:{4:[104,58],1:[46,64]}},
+    {t:'5번 안으로 침투',d:'5번이 스크린을 타고 가운데로 드리블 침투. X5·X4에 반대편 X1까지 한꺼번에 안으로 몰린다.',m:{5:[94,40,100,98]},drib:[5],scr:[4,5],dx:{5:[106,52],4:[84,46],1:[64,36],3:[24,22],2:[126,22]}},
+    {t:'킥아웃 → 1번',d:'수비가 안으로 몰린 순간 5번이 반대편 45도의 1번에게 킥아웃.',pass:[5,1],dx:{1:[46,52]}},
+    {t:'1번 3점 슛',d:'X1이 늦게 나오는 사이 1번 캐치 앤 슛.',shot:1,dx:{1:[36,58]}}
+   ],
+   pts:['1번: 5번에게 주고 바로 4번 스크린을 돌아 반대편 45도. 발 맞춰 슛 준비.','4번: 스크린 두 번. 먼저 X1, 바로 이어서 X5.','5번: 45도에서 받고 4번 스크린을 타고 가운데로. 수비가 몰리면 반대편 1번에게.','5번 대신 4번이 45도로 나와도 동선은 같다(좌우만 바뀜).']}
+ ]},
+ {id:'jumeok',name:'주먹',tag:'무조건 2점',opts:[
+  {id:'jumeok-1',name:'주먹-1 45도 투입',dk:[5],start:FS,intro:'다 같이 2점을 본다. 1번 탑, 2번·3번 45도, 4번 왼쪽 엘보, 5번 오른쪽 블록. 5번 수비가 위쪽(공 쪽)에서 막으면 45도에서 투입.',
+   steps:[
+    {t:'공 → 2번 (45도)',d:'1번이 오른쪽 45도 2번에게 패스.',pass:[1,2]},
+    {t:'5번 자리 잡기',d:'5번이 블록에서 자리를 잡는다. X5가 위쪽에서 막고 있어 베이스라인 쪽이 비었다. 4번은 반대편 블록으로 내려가 리바운드 자리.',m:{5:[110,30],4:[48,26]},dx:{5:[100,36,94,28]}},
+    {t:'2 → 5 투입',d:'45도 2번이 포스트의 5번에게 바로 투입.',pass:[2,5]},
+    {t:'5번 베이스라인 공략',d:'5번이 비어 있는 베이스라인 쪽으로 한 번 드리블해 골밑으로.',m:{5:[88,14,108,10]},drib:[5],dx:{5:[94,26]}},
+    {t:'골밑 슛',d:'5번 골밑 2점. 4번은 반대편에서 리바운드.',shot:5,say:'2점!'}
+   ],
+   pts:['5번 수비가 위쪽(공 쪽)에 있으면 45도에서 바로 투입, 베이스라인으로 공략.','2번: 45도에서 받으면 5번부터 본다. 투입 각이 없으면 다시 탑으로.','4번은 반대편 블록에서 리바운드. 다 같이 2점.']},
+  {id:'jumeok-2',name:'주먹-2 탑 투입',dk:[5],start:FS,intro:'주먹-1과 같은 대형. 5번 수비가 앞을 막아 45도 투입이 어려우면 탑에서 하이포스트(4번)로 투입하고 하이-로우.',
+   steps:[
+    {t:'4번 하이포스트로',d:'4번이 자유투 라인 가운데로 올라와 공을 부른다.',m:{4:[75,60]}},
+    {t:'1 → 4 (탑 투입)',d:'탑의 1번이 자유투 라인의 4번에게 투입.',pass:[1,4]},
+    {t:'5번 씰',d:'X5가 5번 위쪽(공 쪽)으로 올라와 막는다. 5번은 X5를 등으로 막아두고 골대 쪽 공간을 만든다.',m:{5:[96,26]},dx:{5:[92,35,86,30]}},
+    {t:'4 → 5 하이-로우',d:'4번이 X5 머리 위로 5번에게 띄워 준다(하이-로우).',pass:[4,5]},
+    {t:'골밑 슛',d:'5번 골밑 2점.',shot:5,say:'2점!'}
+   ],
+   pts:['5번 수비가 앞을 막으면 45도 투입 대신 탑 → 하이포스트 → 하이-로우.','4번: 자유투 라인에서 받으면 바로 골대를 보고 선다. 5번이 막혀 있으면 직접 슛·돌파.','5번: X5를 등으로 막아두고 손으로 받을 곳을 보여준다.']}
+ ]},
+ {id:'one',name:'1번',tag:'돌파 킥아웃',opts:[
+  {id:'one-1',name:'1번-1 돌파 킥아웃',dk:[2],start:NS,intro:'1번 탑, 2번·3번 45도, 4번 오른쪽 사이드 90도, 5번 왼쪽 블록. 1번이 돌파해서 수비를 끌어들이고 빈 3점으로 뺀다.',
+   steps:[
+    {t:'1번 오른쪽 돌파',d:'1번이 X1을 제치고 오른쪽으로 드리블 돌파. 2번 수비(X2)가 막으러 안으로 들어온다.',m:{1:[98,46,96,82]},drib:[1],dx:{1:[86,62],2:[108,48]}},
+    {t:'킥아웃 → 2번',d:'X2가 들어온 순간 1번이 45도의 2번에게 킥아웃.',pass:[1,2],dx:{2:[114,52]}},
+    {t:'2번 3점 슛',d:'X2가 늦게 돌아오는 사이 2번 캐치 앤 슛.',shot:2,dx:{2:[118,56]}}
+   ],
+   pts:['1번: 돌파하면서 누가 막으러 오는지 본다. 막으러 온 수비의 선수가 빈다.','X2가 오면 2번(45도), X4가 오면 4번(사이드 90도).','슈터는 1번이 돌파할 때 발 맞춰 슛 준비.']},
+  {id:'one-2',name:'1번-2 탑 거쳐 킥아웃',dk:[3],start:NS,intro:'1번-1과 같은 대형. 1번 돌파에 반대편 수비까지 몰리면 탑으로 빼고, 탑에서 반대편 3점으로 돌린다.',
+   steps:[
+    {t:'1번 돌파 · 2번 탑으로',d:'1번이 오른쪽으로 돌파하고, 2번은 비는 탑 자리로 올라간다. 반대편 X3와 X5가 안으로 몰린다.',m:{1:[98,46,96,82],2:[96,88]},drib:[1],dx:{1:[86,62],3:[54,42],5:[88,38]}},
+    {t:'1 → 2 (탑)',d:'안이 막히면 1번이 탑의 2번에게 뺀다.',pass:[1,2]},
+    {t:'2 → 3 스윙',d:'2번이 바로 반대편 45도 3번에게 돌린다. X3는 안에서 늦게 나온다.',pass:[2,3],dx:{3:[44,50]}},
+    {t:'3번 3점 슛',d:'X3가 늦게 나오는 사이 3번 캐치 앤 슛.',shot:3,dx:{3:[36,54]}}
+   ],
+   pts:['돌파로 수비가 한쪽으로 몰리면 반대편이 빈다. 탑을 거쳐 반대편으로.','2번: 1번이 돌파하면 탑 자리를 채워 패스를 받아준다.','3번: 내 수비가 안으로 들어가는 걸 보면 바로 슛 준비.']}
+ ]}
 ];
 const ZO={1:[75,92],2:[126,66],3:[24,66],4:[143,12],5:[30,18]};
 const DEF=[
@@ -234,7 +306,7 @@ const DEF=[
   ],
   pts:['윙에서 1번·2번 트랩 기회를 노린다.','로버 4번이 양쪽 코너를 다 맡는다. 가장 많이 뛰는 자리.','약점은 코너 3점과 베이스라인 패스.']}]}
 ];
-const ROS={1:'준섭 진영',2:'기왕 건휘 (석근) (진영)',3:'성호 상우 석근 (태욱)',4:'민택 태욱 (건휘) (성호)',5:'준용 (민택) (성호)'};
+const ROS={1:'준섭 진영',2:'기왕 건휘 (석근) (진영)',3:'성호 상우 석근 (태욱)',4:'민택 태욱 (건휘) (성호) (준용)',5:'준용 (민택) (성호)'};
 const RL={};
 for(const p in ROS)RL[p]=ROS[p].split(' ').map(x=>({n:x.replace(/[()]/g,''),sub:x[0]==='('}));
 
@@ -357,7 +429,7 @@ function dAuto(i,u,k,B){
  const w=w0+(w1-w0)*ez(u);
  if(!w)return g;
  const dl=Math.hypot(B[0]-m[0],B[1]-m[1])||1;
- return lerp(g,[m[0]+(B[0]-m[0])/dl*6,m[1]+(B[1]-m[1])/dl*6],w);
+ return lerp(g,[m[0]+(B[0]-m[0])/dl*7.5,m[1]+(B[1]-m[1])/dl*7.5],w);
 }
 function meas(p){
  const L=[0];
@@ -393,7 +465,7 @@ function arrows(i){
   h+=`<circle class="spot" cx="${P[0]}" cy="${P[1]}" r="7"/><text class="lbl" x="${tx}" y="${P[1]+(P[1]<20?14:-10)}" text-anchor="${an}">${l}</text>`;
  }
  if(dv&&f.d&&t.d)for(const k in t.d){const a=f.d[k],b=t.d[k];if(dist(a,b)<4)continue;const p=trim(pts(a,b),5,5.5);if(p)h+=ln(p,'mv',1)}
- if(dv&&!f.d&&s.dx)for(const k in s.dx){if(!dkeys.includes(k))continue;const x=s.dx[k],a=dStart(j,k);if(dist(a,x)<4)continue;const p=trim(pts(a,x),5,5.5);if(p)h+=ln(p,'dm','r')}
+ if(dv&&!f.d&&s.dx)for(const k in s.dx){if(!(seq.dk?seq.dk.map(String):dkeys).includes(k))continue;const x=s.dx[k],a=dStart(j,k);if(dist(a,x)<4)continue;const p=trim(pts(a,x),5,5.5);if(p)h+=ln(p,'dm','r')}
  for(const k in s.m||{}){
   let p=trim(pts(f.o[k],s.m[k]),5.5,6.5);
   if(!p)continue;
@@ -409,7 +481,7 @@ function arrows(i){
  return`<g opacity="${i===0?.45:1}">${h}</g>`;
 }
 function setup(){
- const off=S.tab==='off',o=Object.keys(fr[0].o),d=fr[0].d?Object.keys(fr[0].d):(seq.dk?seq.dk.map(String):o);
+ const off=S.tab==='off',o=Object.keys(fr[0].o),d=fr[0].d?Object.keys(fr[0].d):o;
  dkeys=d;
  const us=k=>`<circle r="4.7" fill="#151515" stroke="#fff" stroke-width=".9"/><text y="1.9" text-anchor="middle" font-size="5.4" font-weight="900" fill="#fff">${k}</text>${S.names&&S.pick[k]?`<text class="nm" id="n${k}" y="1.8">${S.pick[k]}</text>`:''}`;
  const them=l=>`<circle r="4.3" fill="#d42a3c" stroke="#fff" stroke-width=".7"/>${l?`<text y="1.4" text-anchor="middle" font-size="3.8" font-weight="700" fill="#fff">${l}</text>`:''}`;
@@ -420,21 +492,31 @@ function setup(){
  akey='';
 }
 const tr=(el,p,s)=>el.setAttribute('transform',`translate(${p[0].toFixed(2)} ${p[1].toFixed(2)})${s?` scale(${s.toFixed(3)})`:''}`);
-function side(k,P){
+const LS={r:[6.3,1.8,'start'],l:[-6.3,1.8,'end'],b:[0,10.8,'middle'],t:[0,-6.6,'middle']};
+function side(k,P,O,R){
  const n=document.getElementById('n'+k);if(!n)return;
- const r=P[0]<128;
- if(n.dataset.r!==String(r)){n.dataset.r=r;n.setAttribute('x',r?6.3:-6.3);n.setAttribute('text-anchor',r?'start':'end')}
+ if(!n.dataset.w){let w=0;try{w=n.getComputedTextLength()}catch(e){}n.dataset.w=w||n.textContent.length*5}
+ const w=+n.dataset.w,x=P[0],y=P[1];
+ const box={r:[x+6,y-3.2,x+6.6+w,y+3.2],l:[x-6.6-w,y-3.2,x-6,y+3.2],b:[x-w/2,y+6.4,x+w/2,y+11.8],t:[x-w/2,y-11,x+w/2,y-5.6]};
+ const hit=b=>{if(b[0]<-8||b[2]>158||b[1]<-19||b[3]>109)return 9;let c=0;for(const q of O){const dx=Math.max(b[0]-q[0],0,q[0]-b[2]),dy=Math.max(b[1]-q[1],0,q[1]-b[3]);if(dx*dx+dy*dy<q[2]*q[2])c++}for(const q of R)if(b[0]<q[2]&&q[0]<b[2]&&b[1]<q[3]&&q[1]<b[3])c++;return c};
+ const pref=x<128?['r','l','b','t']:['l','r','b','t'];
+ let best=pref[0],bh=hit(box[best]);
+ for(const s of pref){if(!bh)break;const h=hit(box[s]);if(h<bh){best=s;bh=h}}
+ if(n.dataset.s!==best){n.dataset.s=best;const L=LS[best];n.setAttribute('x',L[0]);n.setAttribute('y',L[1]);n.setAttribute('text-anchor',L[2])}
+ R.push(box[best]);
 }
 function draw(){
  if(!cur||!cur.o)return;
  const i=S.i,u=S.u,off=S.tab==='off',key=cur.o.id+'|'+i+'|'+S.flip+'|'+S.showD;
  if(key!==akey){akey=key;$('#arw').innerHTML=arrows(i)}
- for(const k in fr[0].o){const P=F(op(i,u,k));tr(document.getElementById('o'+k),P);if(off)side(k,P)}
- const b=bp(i,u),dv=!off||S.showD;
+ const b=bp(i,u),dv=!off||S.showD,C=[];
+ for(const k in fr[0].o){const P=F(op(i,u,k));C.push([P[0],P[1],5,'o'+k])}
+ if(dv)for(const k of dkeys){const P=F(dp(i,u,k,b.p));C.push([P[0],P[1],4.6,'d'+k])}
  $('#dl').style.display=dv?'':'none';
- if(dv)for(const k of dkeys){const P=F(dp(i,u,k,b.p));tr(document.getElementById('d'+k),P);if(!off)side(k,P)}
+ const R=[];for(const c of C){const id=c[3],k=id.slice(1);tr(document.getElementById(id),c);if((id[0]==='o')===off)side(k,c,C.filter(q=>q!==c),R)}
  tr($('#ball'),F(b.p),1+(b.z||0));
  const s=i?seq.steps[i-1]:null;
+ if(s&&s.shot){const w=s.say||'3점 슛!',m=$('#made');if(m.textContent!==w)m.textContent=w}
  $('#made').setAttribute('opacity',s&&s.shot&&u>.92?1:0);
 }
 function ui(){
@@ -491,7 +573,7 @@ function select(id){
  if(!cur.o){$('#eT').textContent=cur.p.name+(cur.p.tag?' · '+cur.p.tag:'');return}
  seq=cur.o;fr=build(seq);TT=mkTimes();ch=mkChains();S.t=0;S.i=0;S.u=1;setup();
  $('#pts').innerHTML='<h3>포인트</h3><ul>'+seq.pts.map(x=>`<li>${x}</li>`).join('')+'</ul>';
- $('#note').textContent=cur.tab==='off'?'검정이 제로드, 빨강이 상대예요. 스크린이 잘 보이도록 이 패턴에서 중요한 수비수만 표시해요.':'검정이 제로드(수비), 빨강이 상대 공격이에요. 기본형 초안이라 우리 팀 방식에 맞춰 고칠 예정이에요.';
+ $('#note').textContent=cur.tab==='off'?'검정이 제로드, 빨강이 상대 수비예요. 수비는 기본 맨투맨 위치로 그렸어요.':'검정이 제로드(수비), 빨강이 상대 공격이에요. 기본형 초안이라 우리 팀 방식에 맞춰 고칠 예정이에요.';
  draw();ui();
 }
 
