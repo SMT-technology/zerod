@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제로드의 전술노트</title>
+<meta name="claude:search" content="5대5 하프코트 농구 팀 전술을 애니메이션으로 복습하는 모바일 앱 형태의 페이지. 공격 패턴과 수비 시스템을 골라 단계별로 부드럽게 재생하고, 나무 코트 위 번호 동그라미와 패스·스크린 화살표, 포지션별 선수 이름으로 움직임을 본다. 작전판, 플레이북, 전술 시뮬레이터와 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151311,#f4f0ea);--sub:light-dark(#6d655c,#a79e93);--card:light-dark(#f4efe8,#1f1c19);--line:light-dark(#e4ddd3,#322d28);--acc:#f0641a;--apron:#17457e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:88px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:18px max(16px,4vw) 12px}
+h1{font:400 clamp(32px,8vw,46px)/1.05 "Black Han Sans","Noto Sans KR",sans-serif;margin:0}
+header p{margin:6px 0 0;color:var(--sub);font-size:14px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-top:1px solid var(--line);padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;min-height:58px;font-size:13px;font-weight:700;color:var(--sub);border-radius:12px}
+nav button[aria-selected=true]{color:var(--acc)}
+nav svg{width:26px;height:26px}
+main{padding:0 max(16px,4vw)}
+.pick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.pick::-webkit-scrollbar{display:none}
+.pick button{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 16px;min-height:44px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:6px}
+.pick small{font-weight:500;color:var(--sub);font-size:13px}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick button[aria-pressed=true] small{color:inherit;opacity:.7}
+.pick .soon{color:var(--sub)}
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;min-height:44px;font-weight:700;font-size:15px;color:var(--sub);padding:6px 8px}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.16)}
+.seg:empty{display:none}
+.stage{display:grid;gap:16px}
+.left{display:grid;gap:12px}
+.right{display:grid;gap:16px;align-content:start}
+.court{background:var(--apron);border-radius:18px;overflow:hidden;line-height:0}
+.court svg{width:100%;height:auto;display:block}
+svg text{font-family:"Noto Sans KR",system-ui,sans-serif}
+.halo{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mv,.ps,.sc,.dm{fill:none;stroke:#141414;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.ps{stroke-dasharray:2.4 2}
+.sc{stroke-width:1.9}
+.dm{stroke:#d42a3c;stroke-width:.85;stroke-dasharray:1.6 1.4}
+.spot{fill:rgb(240 100 26/.2);stroke:#f0641a;stroke-width:.9;stroke-dasharray:2 1.5}
+.lbl{font-size:4.6px;font-weight:700;fill:#141414;stroke:#fff;stroke-width:1.6px;paint-order:stroke;stroke-linejoin:round}
+.sl{fill:#e0560f}
+.hl{fill:rgb(240 100 26/.15);stroke:#f0641a;stroke-width:1.2}
+.nm{font-size:5px;font-weight:700;fill:#141414;stroke:#fff;stroke-width:1.7px;paint-order:stroke;stroke-linejoin:round}
+.made{font-size:8px;font-weight:900;fill:#f0641a;stroke:#fff;stroke-width:1.8px;paint-order:stroke;stroke-linejoin:round;transition:opacity .25s}
+.now .no{font-size:13px;color:var(--acc);font-weight:700}
+.now h2{font:400 26px/1.15 "Black Han Sans","Noto Sans KR",sans-serif;margin:2px 0 6px}
+.now p{margin:0;min-height:3.1em}
+.bar{display:flex;gap:8px}
+.bar button{border:0;background:var(--card);border-radius:14px;min-width:52px;min-height:52px;display:grid;place-items:center}
+.bar svg{width:22px;height:22px}
+.bar .play{background:var(--acc);color:#fff;flex:1;display:flex;gap:8px;justify-content:center;align-items:center;font-weight:700;font-size:17px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:1.5px solid var(--line);background:none;border-radius:999px;min-height:44px;padding:4px 14px;font-size:14px;font-weight:500}
+.opts button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:700}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+ol button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:none;border-radius:12px;padding:6px 10px;min-height:48px;font-size:15px}
+ol b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-size:13px}
+ol button[aria-current=step]{background:var(--card);font-weight:700}
+ol button[aria-current=step] b{background:var(--acc);color:#fff}
+ol button.done b{background:var(--ink);color:var(--bg)}
+.pts,.ros{background:var(--card);border-radius:16px;padding:14px 16px}
+.pts h3,.ros h3{margin:0 0 6px;font-size:16px}
+.pts ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.ros{display:grid;gap:8px}
+.ros h3{margin:0}
+.rr{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:start}
+.rr>b{font:400 20px/44px "Black Han Sans","Noto Sans KR",sans-serif}
+.rn{display:flex;flex-wrap:wrap;gap:6px}
+.rn button{min-height:44px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:15px;font-weight:700}
+.rn button.sub{font-weight:500;color:var(--sub);border-style:dashed}
+.rn button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);border-style:solid}
+.note{font-size:13px;color:var(--sub);margin:0}
+.empty{background:var(--card);border-radius:18px;padding:28px 20px;min-height:240px;display:grid;align-content:center;gap:8px}
+.empty h2{font:400 30px/1.1 "Black Han Sans","Noto Sans KR",sans-serif;margin:0}
+.empty p{margin:0;color:var(--sub)}
+[hidden]{display:none!important}
+@media(min-width:900px){
+ body{padding-bottom:24px}
+ header,main{max-width:1240px;margin:0 auto}
+ nav{position:static;display:flex;gap:6px;border:0;padding:0;background:none}
+ nav button{flex-direction:row;gap:8px;min-height:44px;padding:8px 18px;font-size:15px;background:var(--card)}
+ nav button[aria-selected=true]{background:var(--acc);color:#fff}
+ nav svg{width:20px;height:20px}
+ .stage{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:start;gap:32px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>제로드의 전술노트</h1>
+  <p>5대5 하프코트 · 대회 대비 패턴 복습</p>
+ </div>
+ <nav role="tablist" aria-label="전략 종류">
+  <button type="button" role="tab" id="tabOff" data-tab="off" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 2.6 3 10.2 0 12.8M18.4 5.6c-3 2.6-3 10.2 0 12.8"/></svg>공격</button>
+  <button type="button" role="tab" id="tabDef" data-tab="def" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6z"/></svg>수비</button>
+ </nav>
+</header>
+<main>
+ <div class="pick" id="pick"></div>
+ <div class="seg" id="seg"></div>
+ <section class="stage" id="stage">
+  <div class="left">
+   <div class="court">
+    <svg id="cv" viewBox="-6 -20 162 130" role="img" aria-label="전술 애니메이션 코트">
+     <defs>
+      <pattern id="wood" width="7" height="140" patternUnits="userSpaceOnUse"><rect width="7" height="140" fill="#dfae74"/><rect x="2" width="1.8" height="140" fill="#e7bb83" opacity=".7"/><rect x="6.6" width=".4" height="140" fill="#b07d49" opacity=".55"/></pattern>
+      <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.4" markerHeight="4.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#141414"/></marker>
+      <marker id="ahr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.8" markerHeight="3.8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d42a3c"/></marker>
+     </defs>
+     <rect x="-6" y="-20" width="162" height="130" fill="#17457e"/>
+     <rect width="150" height="112" fill="url(#wood)"/>
+     <rect x="50.5" width="49" height="58" fill="#1f5aa6"/>
+     <g fill="none" stroke="#fff" stroke-width=".7">
+      <rect width="150" height="140"/>
+      <rect x="50.5" width="49" height="58"/>
+      <path d="M57 58A18 18 0 0 0 93 58"/>
+      <path d="M57 58A18 18 0 0 1 93 58" stroke-dasharray="2.4 2"/>
+      <path d="M9 0V30.2A67.5 67.5 0 0 0 141 30.2V0"/>
+      <path d="M62.5 12V16A12.5 12.5 0 0 0 87.5 16V12"/>
+      <path d="M50.5 17.5h-1.8M50.5 26h-1.8M50.5 34.5h-1.8M50.5 43h-1.8M99.5 17.5h1.8M99.5 26h1.8M99.5 34.5h1.8M99.5 43h1.8"/>
+      <path d="M66 12H84" stroke-width="1.3"/>
+     </g>
+     <circle cx="75" cy="16" r="2.3" fill="none" stroke="#f0641a" stroke-width=".9"/>
+     <g id="arw"></g>
+     <g id="dl"></g>
+     <g id="ol"></g>
+     <g id="ball"><circle r="2.3" fill="#f0641a" stroke="#4a1d05" stroke-width=".35"/><path d="M-2.3 0H2.3M0-2.3V2.3" stroke="#4a1d05" stroke-width=".3"/></g>
+     <text id="made" class="made" x="75" y="40" text-anchor="middle" opacity="0">3점 슛!</text>
+    </svg>
+   </div>
+   <div class="now" aria-live="polite">
+    <div class="no" id="no">시작 대형</div>
+    <h2 id="st">시작 대형</h2>
+    <p id="sd"></p>
+   </div>
+   <div class="bar">
+    <button type="button" id="bReset" aria-label="처음으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4.5H9"/></svg></button>
+    <button type="button" id="bPrev" aria-label="이전 단계"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" id="bPlay" class="play">재생</button>
+    <button type="button" id="bNext" aria-label="다음 단계"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+   </div>
+   <div class="opts">
+    <button type="button" id="bDef" aria-pressed="true">수비 표시</button>
+    <button type="button" id="bName" aria-pressed="true">이름 표시</button>
+    <button type="button" id="bFlip" aria-pressed="false">좌우 반전</button>
+    <button type="button" id="bSpd">속도 1x</button>
+   </div>
+  </div>
+  <div class="right">
+   <ol id="steps"></ol>
+   <div class="pts" id="pts"></div>
+   <div class="ros">
+    <h3>제로드 명단</h3>
+    <p class="note">이름을 누르면 코트에 그 선수 이름이 떠요. 점선은 그 포지션도 볼 수 있는 선수예요.</p>
+    <div id="rl"></div>
+   </div>
+   <p class="note" id="note"></p>
+  </div>
+ </section>
+ <section class="empty" id="empty" hidden>
+  <h2 id="eT"></h2>
+  <p>아직 동선을 입력하지 않은 패턴이에요. 설명을 듣고 이 자리에 추가할 예정입니다.</p>
+ </section>
+</main>
+<script>
+{
+const BK=[75,16];
+const WS={o:{3:[108,-7],5:[104,24],2:[104,58],4:[46,24],1:[46,58]},b:3};
+const OFF=[
+ {id:'wang',name:'왕',tag:'엔드라인 3점',opts:[
+  {id:'wang-1',name:'3-1 센터 연결',start:WS,dk:[3],intro:'엔드라인 인바운드. 3번이 공을 넣고, 볼 쪽에 5번(블록)·2번(엘보), 반대쪽에 4번·1번이 박스로 선다.',
+   steps:[
+    {t:'세팅 · 5번 숏코너 플래시',d:'5번은 숏코너로 빠지며 공 받을 준비. 2번은 윙으로 빠져 공간을 만들고, 1번은 탑 세이프티, 4번은 반대편 숏코너.',m:{5:[120,16],2:[128,68],1:[75,92],4:[28,14]}},
+    {t:'인바운드 → 5번',d:'3번이 숏코너의 5번에게 공을 넣는다.',pass:[3,5]},
+    {t:'5번 스크린 세팅',d:'공을 받은 5번이 3번 수비(X3) 옆에 몸을 붙여, X3가 코너로 따라가는 길을 막는다.',m:{5:[111,8]},scr:[5,3]},
+    {t:'3번 코너 · 5번 볼 전달',d:'3번은 바로 코너로 뛰고, X3는 5번 몸에 걸려 따라가지 못한다. 5번은 스크린 건 상태 그대로 3번에게 볼.',m:{3:[145,9,126,-4]},scr:[5,3],pass:[5,3],dx:{3:[102.5,5]},mk:[145,9,'사이드 90도']},
+    {t:'3점 슛',d:'X3가 5번을 돌아 늦게 따라오는 사이 3번 캐치 앤 슛.',shot:3,dx:{3:[132,14,100,30]}}
+   ],
+   pts:['5번: 공을 받으면 3번 수비 쪽으로 몸을 붙여 스크린, 스크린 건 상태 그대로 3번에게 볼.','3번: 패스하자마자 5번 뒤로 바로 코너. 5번 몸에 수비가 걸리게 스치듯 지나간다.','2번은 윙에서 코너 자리를 비워주고, 1번은 탑에서 역습 대비.']},
+  {id:'wang-2',name:'3-2 센터 막힐 때',start:WS,dk:[3,5],intro:'3-1과 같은 대형. 5번에게 가는 패스가 막혔을 때 쓰는 두 번째 옵션.',
+   steps:[
+    {t:'5번 플래시 · 막힘',d:'5번이 숏코너로 플래시하지만 수비가 앞을 막아 패스 길이 없다.',m:{5:[120,16],1:[75,92],4:[28,14]},deny:[5]},
+    {t:'5번 45도로 · 2번 사이드로',d:'막힌 5번은 바로 3점 라인 45도로 올라가고, 2번은 엘보에서 사이드로 빠진다.',m:{5:[126,68],2:[145,30]},mk:[[126,68,'45도'],[145,30,'사이드']]},
+    {t:'인바운드 → 2번',d:'3번이 사이드의 2번에게 공을 넣는다.',pass:[3,2]},
+    {t:'2번 → 5번 (45도)',d:'2번이 45도의 5번에게 다시 패스.',pass:[2,5]},
+    {t:'2번 스윙 스크린 세팅',d:'2번이 내려가 3번 앞 수비(X3) 옆에 몸을 붙여 스크린을 건다.',m:{2:[111,8]},scr:[2,3]},
+    {t:'3번 코너 · 2번이 X3 끌고 감',d:'3번은 바로 코너로 뛰고, 2번은 X3를 밀면서 반대쪽으로 끌고 간다. X3는 3번을 따라가지 못한다.',m:{3:[145,9,128,-2],2:[97,10]},scr:[2,3],dx:{3:[88,6]},mk:[145,9,'사이드 90도']},
+    {t:'5번 → 3번 · 2번 반대 코너로',d:'45도의 5번이 코너의 3번에게 패스. 2번은 X3 밑으로 빠져 베이스라인을 따라 반대 코너로.',m:{2:[60,6,84,26]},pass:[5,3],mk:[5,10,'반대 코너']},
+    {t:'3점 슛',d:'X3가 뒤늦게 따라오는 사이 3번 캐치 앤 슛. 2번은 반대 코너에 도착.',m:{2:[5,10,30,0]},shot:3,dx:{3:[128,14]},mk:[5,10,'반대 코너']}
+   ],
+   pts:['5번이 막히면 기다리지 말고 바로 3점 라인 45도로. 5초 바이얼레이션 주의.','2번: 사이드에서 공을 받으면 바로 45도 5번에게. 그다음 X3 옆에 붙어 스윙 스크린, X3를 밀면서 베이스라인 따라 반대 코너로.','3번은 2번 스크린이 걸리는 순간 코너로 뛴다. 5번은 45도에서 바로 3번에게.']}
+ ]},
+ {id:'seok',name:'석',tag:'사이드라인'},
+ {id:'jumeok',name:'주먹'},
+ {id:'one',name:'1번'},
+ {id:'jin',name:'진'}
+];
+const ZO={1:[75,92],2:[126,66],3:[24,66],4:[143,12],5:[30,18]};
+const DEF=[
+ {id:'man',name:'맨투맨',opts:[{id:'man',name:'맨투맨',start:{o:{1:[75,92],2:[126,64],3:[24,64],4:[104,54],5:[44,22]},b:1,d:{1:[75,83],2:[117,61],3:[33,61],4:[99,47],5:[51,24]}},intro:'공이 탑에 있을 때. 볼 수비는 압박, 한 번 패스로 닿는 상대는 패스 길을 막는다(디나이).',
+  steps:[
+   {t:'공 → 오른쪽 윙',d:'2번이 볼에 붙고, 1번·4번은 볼 쪽으로 점프해 패스 길을 막는다. 반대편 3번·5번은 페인트 쪽으로 내려와 헬프 위치.',pass:[1,2],dd:{1:[82,78],2:[118,60],3:[52,44],4:[111,52],5:[64,26]}},
+   {t:'상대 베이스라인 돌파',d:'뚫리면 반대편 5번이 블록에서 막아서고(헬프), 3번이 내려와 비워진 상대 빅을 잡는다(로테이션). 1번은 가운데로 좁힌다.',m:{2:[124,24]},drib:[2],dd:{2:[126,33],5:[110,20],3:[50,28],1:[80,62],4:[102,46]}}
+  ],
+  pts:['볼-나-내 마크가 삼각형이 되게: 공과 내 선수를 둘 다 본다.','한 번 패스 거리면 디나이, 두 번 패스 거리면 페인트로 내려와 헬프.','돌파를 허용하면 반대편 빅이 먼저 헬프, 나머지는 한 칸씩 로테이션.']}]},
+ {id:'zone23',name:'2-3 지역방어',opts:[{id:'zone23',name:'2-3',start:{o:ZO,b:1,d:{1:[62,74],2:[88,74],3:[44,30],5:[75,24],4:[106,30]}},intro:'앞 2명(1번·2번), 뒤 3명(3번·5번·4번). 공이 탑에 있을 때 기본 위치.',
+  steps:[
+   {t:'공 → 오른쪽 윙',d:'2번이 윙 볼에 붙고 1번은 자유투 라인으로 내려와 하이포스트를 막는다. 4번은 코너 쪽, 5번은 볼 쪽 골밑, 3번은 반대편 골밑.',pass:[1,2],dd:{2:[117,63],1:[86,62],4:[114,30],5:[94,22],3:[56,28]}},
+   {t:'공 → 오른쪽 코너',d:'4번이 코너로 나가 붙고 5번은 볼 쪽 블록. 2번은 내려와 윙 리턴 패스를 막고, 1번은 가운데, 3번은 반대편 골밑.',pass:[2,4],dd:{4:[135,16],5:[104,20],2:[118,46],1:[88,58],3:[66,24]}}
+  ],
+  pts:['앞 2명은 볼 압박보다 하이포스트(자유투 라인) 차단이 먼저.','코너는 아래쪽 포워드(3번·4번)가 나간다. 그때 5번은 볼 쪽 블록으로.','슛이 올라가면 5명 모두 박스아웃.']}]},
+ {id:'zone32',name:'3-2 지역방어',opts:[{id:'zone32',name:'3-2',start:{o:ZO,b:1,d:{1:[75,82],2:[110,62],3:[40,62],4:[98,26],5:[52,26]}},intro:'앞 3명(3번·1번·2번), 뒤 2명(5번·4번). 외곽 슛을 압박하는 형태.',
+  steps:[
+   {t:'공 → 오른쪽 윙',d:'2번이 윙 볼에 붙고 1번은 탑으로 돌아가는 패스를 막는다. 3번은 자유투 라인 가운데로 내려오고, 4번은 볼 쪽 블록, 5번은 골밑 가운데.',pass:[1,2],dd:{2:[117,62],1:[94,70],3:[66,52],4:[110,30],5:[78,22]}},
+   {t:'공 → 오른쪽 코너',d:'4번이 코너로 나가고 5번이 볼 쪽 블록으로 이동. 2번은 윙과 코너 사이에서 리턴 패스 차단, 3번은 반대편 골밑까지 내려온다.',pass:[2,4],dd:{4:[135,16],2:[122,42],5:[102,20],1:[88,58],3:[64,30]}}
+  ],
+  pts:['윙 볼은 윙 수비가, 탑 수비(1번)는 리턴 패스를 차단.','코너로 공이 가면 4번이 나가고 5번이 볼 쪽 블록을 채운다.','약점은 골밑과 반대편 코너. 뒤 2명은 계속 말로 소통.']}]},
+ {id:'zone131',name:'1-3-1 지역방어',opts:[{id:'zone131',name:'1-3-1',start:{o:ZO,b:1,d:{1:[75,82],3:[38,62],5:[75,56],2:[112,62],4:[75,22]}},intro:'1번 탑, 가운데 줄 3번·5번·2번, 베이스라인 로버 4번.',
+  steps:[
+   {t:'공 → 오른쪽 윙',d:'2번이 볼에 붙고 1번이 같이 내려와 트랩하거나 탑 패스를 끊는다. 5번은 볼 쪽 하이포스트, 로버 4번은 볼 쪽 블록, 3번은 반대편에서 골밑 쪽으로.',pass:[1,2],dd:{2:[117,63],1:[100,74],5:[96,48],4:[110,28],3:[62,42]}},
+   {t:'공 → 오른쪽 코너',d:'로버 4번이 코너까지 나가 붙고, 2번은 윙 리턴 패스를 막는다. 5번은 볼 쪽 블록으로 내려가고 3번은 골밑 가운데, 1번은 하이포스트.',pass:[2,4],dd:{4:[135,16],2:[124,44],5:[102,24],1:[90,60],3:[72,26]}}
+  ],
+  pts:['윙에서 1번·2번 트랩 기회를 노린다.','로버 4번이 양쪽 코너를 다 맡는다. 가장 많이 뛰는 자리.','약점은 코너 3점과 베이스라인 패스.']}]}
+];
+const ROS={1:'준섭 진영',2:'기왕 건휘 (석근) (진영)',3:'성호 상우 석근 (태욱)',4:'민택 태욱 (건휘) (성호)',5:'준용 (민택) (성호)'};
+const RL={};
+for(const p in ROS)RL[p]=ROS[p].split(' ').map(x=>({n:x.replace(/[()]/g,''),sub:x[0]==='('}));
+
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPD=[1,2,.5],RUN=.045;
+const S={tab:'off',last:{off:'wang-1',def:'man'},i:0,u:1,t:0,end:0,run:false,sp:0,showD:true,names:true,flip:false,pick:{}};
+for(const p in RL)S.pick[p]=RL[p][0].n;
+try{const v=JSON.parse(localStorage.getItem('zerod-lineup')||'null');if(v)for(const p in v)if(RL[p]&&RL[p].some(x=>x.n===v[p]))S.pick[p]=v[p]}catch(e){}
+let cur=null,seq=null,fr=[],ch=[],TT=[0],raf=0,last=0,acc=0,akey='',dkeys=[];
+
+const cl=v=>Math.max(0,Math.min(1,v));
+const ez=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const qpt=(a,c,b,t)=>{const m=1-t;return[m*m*a[0]+2*m*t*c[0]+t*t*b[0],m*m*a[1]+2*m*t*c[1]+t*t*b[1]]};
+const cub=(a,c,d,b,t)=>{const m=1-t,A=m*m*m,B=3*m*m*t,C=3*m*t*t,E=t*t*t;return[A*a[0]+B*c[0]+C*d[0]+E*b[0],A*a[1]+B*c[1]+C*d[1]+E*b[1]]};
+const along=(a,m,e)=>m.length>4?cub(a,[m[2],m[3]],[m[4],m[5]],[m[0],m[1]],e):m.length>2?qpt(a,[m[2],m[3]],[m[0],m[1]],e):lerp(a,m,e);
+const plen=(a,m)=>{let L=0,p=a;for(let j=1;j<=16;j++){const q=along(a,m,j/16);L+=dist(p,q);p=q}return L};
+const F=p=>S.flip?[150-p[0],p[1]]:p;
+const HO=p=>[p[0]+3.5,p[1]-3.5];
+const D=p=>'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L');
+const N=()=>seq.steps.length;
+
+function lookup(id){
+ for(const tab of ['off','def'])for(const p of (tab==='off'?OFF:DEF)){
+  if(p.id===id)return{tab,p,o:p.opts?p.opts[0]:null};
+  if(p.opts)for(const o of p.opts)if(o.id===id)return{tab,p,o};
+ }
+ return null;
+}
+function build(q){
+ const c=o=>JSON.parse(JSON.stringify(o));
+ const f=[{o:c(q.start.o),b:q.start.b,d:q.start.d?c(q.start.d):null,deny:[],pin:{}}];
+ for(const s of q.steps){
+  const p=f[f.length-1],n={o:c(p.o),b:p.b,d:p.d?c(p.d):null,deny:s.deny||[],pin:{...p.pin}};
+  for(const k in s.m||{})n.o[k]=[s.m[k][0],s.m[k][1]];
+  if(s.pass)n.b=s.pass[1];
+  if(s.shot)n.b='rim';
+  if(s.dd)for(const k in s.dd)n.d[k]=s.dd[k];
+  if(s.dx)for(const k in s.dx)n.pin[k]=[s.dx[k][0],s.dx[k][1]];
+  f.push(n);
+ }
+ return f;
+}
+function mkTimes(){
+ const T=[0];
+ seq.steps.forEach((s,j)=>{
+  const f=fr[j],t=fr[j+1];let L=0;
+  for(const k in s.m||{})L=Math.max(L,plen(f.o[k],s.m[k]));
+  for(const k in s.dx||{})L=Math.max(L,plen(f.pin[k]||t.pin[k],s.dx[k]));
+  if(t.d)for(const k in t.d)L=Math.max(L,dist(f.d[k],t.d[k]));
+  let d=L/RUN;
+  if(s.pass){const[a,c]=s.pass;d=Math.max(d,450+dist(f.o[a],t.o[c])*10)}
+  if(s.shot)d=Math.max(d,1400);
+  T.push(T[j]+Math.max(700,d));
+ });
+ return T;
+}
+function mkChains(){
+ const n=N(),C=Array.from({length:n+1},()=>({}));
+ for(const k in fr[0].o){
+  let prev=null;
+  for(let i=1;i<=n;i++){
+   const s=seq.steps[i-1],m=s.m&&s.m[k];
+   if(!m){prev=null;continue}
+   const g={a:fr[i-1].o[k],m,L:plen(fr[i-1].o[k],m),d:TT[i]-TT[i-1],v0:0,v1:0};
+   if(prev&&prev.L&&g.L){const va=prev.L/prev.d,vb=g.L/g.d,v=Math.min((va+vb)/2,2.5*va,2.5*vb);prev.v1=v;g.v0=v}
+   C[i][k]=g;
+   prev=(s.scr&&String(s.scr[0])===k)?null:g;
+  }
+ }
+ return C;
+}
+function op(i,u,k){
+ if(i===0)return fr[0].o[k];
+ const g=ch[i][k];
+ if(!g)return fr[i-1].o[k];
+ if(!g.L)return along(g.a,g.m,u);
+ const t=u,t2=t*t,t3=t2*t;
+ const s=(t3-2*t2+t)*g.d*g.v0+(3*t2-2*t3)*g.L+(t3-t2)*g.d*g.v1;
+ return along(g.a,g.m,cl(s/g.L));
+}
+function bp(i,u){
+ if(i===0)return{p:HO(fr[0].o[fr[0].b])};
+ const s=seq.steps[i-1],f=fr[i-1];
+ if(s.pass){
+  const[a,c]=s.pass,w0=s.m?.25:.05,w1=s.m?.85:.95,v=cl((u-w0)/(w1-w0)),A=HO(op(i,u,a));
+  if(v<=0)return{p:A};
+  const e=ez(v);
+  return{p:lerp(A,HO(op(i,u,c)),e),z:Math.sin(Math.PI*e)*.3};
+ }
+ if(s.shot){
+  const v=cl((u-.1)/.8),A=HO(op(i,u,s.shot));
+  if(v<=0)return{p:A};
+  if(v>=1)return{p:[75,20]};
+  const p=lerp(A,[75,16],v);p[1]-=Math.sin(Math.PI*v)*16;
+  return{p,z:Math.sin(Math.PI*v)*.7};
+ }
+ if(f.b==='rim')return{p:[75,20]};
+ return{p:HO(op(i,u,f.b))};
+}
+function dp(i,u,k,B){
+ if(fr[0].d){
+  if(i===0)return fr[0].d[k];
+  return lerp(fr[i-1].d[k],fr[i].d[k],ez(u));
+ }
+ if(i>0&&fr[i].pin[k]){
+  const x=seq.steps[i-1].dx&&seq.steps[i-1].dx[k];
+  return x?along(dStart(i,k),x,ez(u)):fr[i].pin[k];
+ }
+ return dAuto(i,u,k,B);
+}
+function dStart(i,k){return fr[i-1].pin[k]||dAuto(i-1,1,k,bp(i-1,1).p)}
+function dAuto(i,u,k,B){
+ const m=op(i,u,k);
+ const dB=Math.hypot(BK[0]-m[0],BK[1]-m[1])||1,off=Math.min(8,dB*.3);
+ const g=[m[0]+(BK[0]-m[0])/dB*off,Math.max(3,m[1]+(BK[1]-m[1])/dB*off)];
+ const w0=i>0&&fr[i-1].deny.includes(+k)?1:0,w1=i>0&&fr[i].deny.includes(+k)?1:0;
+ const w=w0+(w1-w0)*ez(u);
+ if(!w)return g;
+ const dl=Math.hypot(B[0]-m[0],B[1]-m[1])||1;
+ return lerp(g,[m[0]+(B[0]-m[0])/dl*6,m[1]+(B[1]-m[1])/dl*6],w);
+}
+function meas(p){
+ const L=[0];
+ for(let j=1;j<p.length;j++)L.push(L[j-1]+dist(p[j-1],p[j]));
+ const T=L[L.length-1];
+ const at=d=>{let j=1;while(j<L.length-1&&L[j]<d)j++;const f=(d-L[j-1])/((L[j]-L[j-1])||1);return lerp(p[j-1],p[j],cl(f))};
+ return{L,T,at};
+}
+function pts(a,m){const r=[];for(let j=0;j<=24;j++)r.push(along(a,m,j/24));return r}
+function trim(p,s,e){
+ const M=meas(p);if(M.T<s+e+1)return null;
+ const o=[M.at(s)];
+ for(let j=0;j<p.length;j++)if(M.L[j]>s&&M.L[j]<M.T-e)o.push(p[j]);
+ o.push(M.at(M.T-e));return o;
+}
+function zig(p){
+ const M=meas(p),n=Math.max(4,Math.floor(M.T/2.2)),o=[];
+ for(let j=0;j<=n;j++){
+  const d=M.T*j/n,q=M.at(d),a=M.at(Math.max(0,d-.5)),b=M.at(Math.min(M.T,d+.5));
+  let ux=b[0]-a[0],uy=b[1]-a[1];const L=Math.hypot(ux,uy)||1;ux/=L;uy/=L;
+  const w=(j===0||j>=n-1)?0:(j%2?1.3:-1.3);
+  o.push([q[0]-uy*w,q[1]+ux*w]);
+ }
+ return o;
+}
+const ln=(p,c,mk)=>{const d=D(p.map(F));return`<path class="halo" d="${d}"/><path class="${c}" d="${d}"${mk?` marker-end="url(#${mk==='r'?'ahr':'ah'})"`:''}/>`};
+function arrows(i){
+ if(!N())return'';
+ const j=Math.max(1,i),s=seq.steps[j-1],f=fr[j-1],t=fr[j],dv=S.tab==='def'||S.showD;let h='';
+ if(s.mk)for(const[x,y,l] of (Array.isArray(s.mk[0])?s.mk:[s.mk])){
+  const P=F([x,y]),an=P[0]>118?'end':P[0]<32?'start':'middle';
+  const tx=an==='end'?P[0]+5:an==='start'?P[0]-5:P[0];
+  h+=`<circle class="spot" cx="${P[0]}" cy="${P[1]}" r="7"/><text class="lbl" x="${tx}" y="${P[1]+(P[1]<20?14:-10)}" text-anchor="${an}">${l}</text>`;
+ }
+ if(dv&&f.d&&t.d)for(const k in t.d){const a=f.d[k],b=t.d[k];if(dist(a,b)<4)continue;const p=trim(pts(a,b),5,5.5);if(p)h+=ln(p,'mv',1)}
+ if(dv&&!f.d&&s.dx)for(const k in s.dx){if(!dkeys.includes(k))continue;const x=s.dx[k],a=dStart(j,k);if(dist(a,x)<4)continue;const p=trim(pts(a,x),5,5.5);if(p)h+=ln(p,'dm','r')}
+ for(const k in s.m||{}){
+  let p=trim(pts(f.o[k],s.m[k]),5.5,6.5);
+  if(!p)continue;
+  if((s.drib||[]).includes(+k))p=zig(p);
+  h+=ln(p,f.d?'dm':'mv',f.d?'r':1);
+ }
+ if(s.scr){
+  const[by,fo]=s.scr,P=t.o[by],Q=t.d?t.d[fo]:dp(j,1,fo,bp(j,1).p),L=dist(P,Q)||1,ux=(Q[0]-P[0])/L,uy=(Q[1]-P[1])/L,cx=P[0]+ux*5,cy=P[1]+uy*5,H=F(P),M=F([(P[0]+Q[0])/2,(P[1]+Q[1])/2+14]);
+  h+=`<circle class="hl" cx="${H[0]}" cy="${H[1]}" r="7.4"/>`+ln([[cx-uy*3.6,cy+ux*3.6],[cx+uy*3.6,cy-ux*3.6]],'sc')+`<text class="lbl sl" x="${M[0]}" y="${M[1]}" text-anchor="middle">스크린</text>`;
+ }
+ if(s.pass){const[a,c]=s.pass,p=trim(pts(f.o[a],t.o[c]),5.5,7);if(p)h+=ln(p,'ps',1)}
+ if(s.shot){const A=t.o[s.shot],p=trim(pts(A,[75,16,(A[0]+75)/2,Math.min(A[1],16)-16]),5.5,3.5);if(p)h+=ln(p,'ps',1)}
+ return`<g opacity="${i===0?.45:1}">${h}</g>`;
+}
+function setup(){
+ const off=S.tab==='off',o=Object.keys(fr[0].o),d=fr[0].d?Object.keys(fr[0].d):(seq.dk?seq.dk.map(String):o);
+ dkeys=d;
+ const us=k=>`<circle r="4.7" fill="#151515" stroke="#fff" stroke-width=".9"/><text y="1.9" text-anchor="middle" font-size="5.4" font-weight="900" fill="#fff">${k}</text>${S.names&&S.pick[k]?`<text class="nm" id="n${k}" y="1.8">${S.pick[k]}</text>`:''}`;
+ const them=l=>`<circle r="4.3" fill="#d42a3c" stroke="#fff" stroke-width=".7"/>${l?`<text y="1.4" text-anchor="middle" font-size="3.8" font-weight="700" fill="#fff">${l}</text>`:''}`;
+ $('#ol').innerHTML=o.map(k=>`<g id="o${k}">${off?us(k):them('')}</g>`).join('');
+ $('#dl').innerHTML=d.map(k=>`<g id="d${k}">${off?them('X'+k):us(k)}</g>`).join('');
+ const cv=$('#cv');
+ if(off)cv.insertBefore($('#dl'),$('#ol'));else cv.insertBefore($('#ol'),$('#dl'));
+ akey='';
+}
+const tr=(el,p,s)=>el.setAttribute('transform',`translate(${p[0].toFixed(2)} ${p[1].toFixed(2)})${s?` scale(${s.toFixed(3)})`:''}`);
+function side(k,P){
+ const n=document.getElementById('n'+k);if(!n)return;
+ const r=P[0]<128;
+ if(n.dataset.r!==String(r)){n.dataset.r=r;n.setAttribute('x',r?6.3:-6.3);n.setAttribute('text-anchor',r?'start':'end')}
+}
+function draw(){
+ if(!cur||!cur.o)return;
+ const i=S.i,u=S.u,off=S.tab==='off',key=cur.o.id+'|'+i+'|'+S.flip+'|'+S.showD;
+ if(key!==akey){akey=key;$('#arw').innerHTML=arrows(i)}
+ for(const k in fr[0].o){const P=F(op(i,u,k));tr(document.getElementById('o'+k),P);if(off)side(k,P)}
+ const b=bp(i,u),dv=!off||S.showD;
+ $('#dl').style.display=dv?'':'none';
+ if(dv)for(const k of dkeys){const P=F(dp(i,u,k,b.p));tr(document.getElementById('d'+k),P);if(!off)side(k,P)}
+ tr($('#ball'),F(b.p),1+(b.z||0));
+ const s=i?seq.steps[i-1]:null;
+ $('#made').setAttribute('opacity',s&&s.shot&&u>.92?1:0);
+}
+function ui(){
+ if(!cur||!cur.o)return;
+ const n=N(),i=S.i,s=i?seq.steps[i-1]:null;
+ $('#no').textContent=i?`${i} / ${n} 단계`:`${cur.p.name}${cur.p.opts.length>1?' · '+cur.o.name:''}`;
+ $('#st').textContent=s?s.t:'시작 대형';
+ $('#sd').textContent=s?s.d:cur.o.intro;
+ $('#steps').innerHTML=[{t:'시작 대형'},...seq.steps].map((x,k)=>`<li><button type="button" data-k="${k}"${k===i?' aria-current="step"':''} class="${k<i?'done':''}"><b>${k||'·'}</b><span>${x.t}</span></button></li>`).join('');
+ const end=S.t>=TT[n];
+ $('#bPlay').innerHTML=S.run
+  ?'<svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>일시정지'
+  :`<svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>${end?'다시 보기':'재생'}`;
+}
+function sync(){
+ const n=N();let i=0;
+ if(S.t>0){i=1;while(i<n&&S.t>TT[i])i++}
+ S.u=i?cl((S.t-TT[i-1])/(TT[i]-TT[i-1])):1;
+ if(i!==S.i){S.i=i;ui()}
+}
+function tick(now){
+ const dt=Math.min(64,now-(last||now));last=now;
+ if(RM){
+  acc+=dt;
+  if(acc<700){raf=requestAnimationFrame(tick);return}
+  acc=0;let k=0;while(k<TT.length-1&&TT[k]<=S.t)k++;
+  S.t=Math.min(S.end,TT[k]);
+ }else S.t=Math.min(S.end,S.t+dt*SPD[S.sp]);
+ sync();draw();
+ if(S.t>=S.end){stop();return}
+ raf=requestAnimationFrame(tick);
+}
+function play(from,to){cancelAnimationFrame(raf);S.t=from;S.end=to;sync();draw();S.run=true;last=0;acc=0;ui();raf=requestAnimationFrame(tick)}
+function stop(){S.run=false;cancelAnimationFrame(raf);ui()}
+function jump(t){S.run=false;cancelAnimationFrame(raf);S.t=t;sync();draw();ui()}
+
+function renderPick(){
+ const list=S.tab==='off'?OFF:DEF;
+ $('#pick').innerHTML=list.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="${p===cur.p}"${p.opts?'':' class="soon"'}>${p.name}${p.tag?`<small>${p.tag}</small>`:''}${p.opts?'':'<small>준비 중</small>'}</button>`).join('');
+ $('#seg').innerHTML=cur.p.opts&&cur.p.opts.length>1?cur.p.opts.map(o=>`<button type="button" data-o="${o.id}" aria-pressed="${o===cur.o}">${o.name}</button>`).join(''):'';
+ $('#tabOff').setAttribute('aria-selected',S.tab==='off');
+ $('#tabDef').setAttribute('aria-selected',S.tab==='def');
+ $('#bDef').hidden=S.tab==='def';
+}
+function renderRoster(){
+ $('#rl').innerHTML=Object.keys(RL).map(p=>`<div class="rr"><b>${p}번</b><div class="rn">${RL[p].map(x=>`<button type="button" data-p="${p}" data-n="${x.n}"${x.sub?' class="sub"':''} aria-pressed="${S.pick[p]===x.n}">${x.n}</button>`).join('')}</div></div>`).join('');
+}
+function select(id){
+ cur=lookup(id)||lookup('wang-1');
+ S.tab=cur.tab;S.last[S.tab]=id;
+ try{history.replaceState(null,'','#'+(cur.o?cur.o.id:cur.p.id))}catch(e){}
+ S.run=false;cancelAnimationFrame(raf);renderPick();
+ $('#stage').hidden=!cur.o;$('#empty').hidden=!!cur.o;
+ if(!cur.o){$('#eT').textContent=cur.p.name+(cur.p.tag?' · '+cur.p.tag:'');return}
+ seq=cur.o;fr=build(seq);TT=mkTimes();ch=mkChains();S.t=0;S.i=0;S.u=1;setup();
+ $('#pts').innerHTML='<h3>포인트</h3><ul>'+seq.pts.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+ $('#note').textContent=cur.tab==='off'?'검정이 제로드, 빨강이 상대예요. 스크린이 잘 보이도록 이 패턴에서 중요한 수비수만 표시해요.':'검정이 제로드(수비), 빨강이 상대 공격이에요. 기본형 초안이라 우리 팀 방식에 맞춰 고칠 예정이에요.';
+ draw();ui();
+}
+
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=lookup(b.dataset.p).p;select(p.opts?p.opts[0].id:p.id)});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.o)});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{select(S.last[b.dataset.tab])}));
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;if(k===0)jump(0);else play(TT[k-1],TT[k])});
+$('#bPlay').addEventListener('click',()=>{if(S.run)stop();else play(S.t>=TT[N()]?0:S.t,TT[N()])});
+$('#bReset').addEventListener('click',()=>jump(0));
+$('#bPrev').addEventListener('click',()=>jump(TT[Math.max(0,S.i-1)]));
+$('#bNext').addEventListener('click',()=>{if(S.t!==TT[S.i])jump(TT[S.i]);else if(S.i<N())play(TT[S.i],TT[S.i+1])});
+$('#bDef').addEventListener('click',e=>{S.showD=!S.showD;e.currentTarget.setAttribute('aria-pressed',S.showD);draw()});
+$('#bName').addEventListener('click',e=>{S.names=!S.names;e.currentTarget.setAttribute('aria-pressed',S.names);if(cur&&cur.o){setup();draw()}});
+$('#bFlip').addEventListener('click',e=>{S.flip=!S.flip;e.currentTarget.setAttribute('aria-pressed',S.flip);draw()});
+$('#bSpd').addEventListener('click',e=>{S.sp=(S.sp+1)%SPD.length;e.currentTarget.textContent='속도 '+SPD[S.sp]+'x'});
+$('#rl').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ S.pick[b.dataset.p]=b.dataset.n;
+ try{localStorage.setItem('zerod-lineup',JSON.stringify(S.pick))}catch(x){}
+ renderRoster();
+ if(cur&&cur.o){setup();draw()}
+});
+document.addEventListener('keydown',e=>{if(!cur||!cur.o)return;if(e.key==='ArrowRight')$('#bNext').click();if(e.key==='ArrowLeft')$('#bPrev').click()});
+addEventListener('hashchange',()=>select(location.hash.slice(1)));
+renderRoster();
+select(location.hash.slice(1)||'wang-1');
+}
+</script>
+</body>
+</html>
