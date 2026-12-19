@@ -201,18 +201,19 @@ const OFF=[
     {t:'3점 슛',d:'X3가 5번을 돌아 늦게 따라오는 사이 3번 캐치 앤 슛.',shot:3,dx:{3:[132,14,100,30]}}
    ],
    pts:['5번: 공을 받으면 3번 수비 쪽으로 몸을 붙여 스크린, 스크린 건 상태 그대로 3번에게 볼.','3번: 패스하자마자 5번 뒤로 바로 코너. 5번 몸에 수비가 걸리게 스치듯 지나간다.','2번은 윙에서 코너 자리를 비워주고, 1번은 탑에서 역습 대비.']},
-  {id:'wang-2',name:'3-2 센터 막힐 때',dk:[3],start:WS,intro:'3-1과 같은 대형. 5번에게 가는 패스가 막혔을 때 쓰는 두 번째 옵션.',
+  {id:'wang-2',name:'3-2 센터 막힐 때',dk:[3],start:WS,intro:'3-1과 같은 대형. 5번에게 가는 패스가 막혔을 때: 5번이 2번에게 스크린 → 2번이 사이드에서 인바운드 받아 45도 5번에게 → 2번이 X3에게 스크린 걸고, 3번은 코너로 빠져 3점.',
    steps:[
     {t:'5번 플래시 · 막힘',d:'5번이 숏코너로 플래시하지만 수비가 앞을 막아 패스 길이 없다.',m:{5:[120,16],1:[75,92],4:[28,14]},dx:{5:[117,8,104,8]}},
-    {t:'5번 45도로 · 2번 사이드로',d:'막힌 5번은 바로 3점 라인 45도로 올라가고, 2번은 엘보에서 사이드로 빠진다.',m:{5:[126,68,112,44],2:[145,30,140,66]},dx:{5:[121,61],2:[137,28,134,62]},mk:[[126,68,'45도'],[145,30,'사이드']]},
+    {t:'5번이 2번에게 스크린',d:'막힌 5번은 바로 올라가 엘보의 2번 수비(X2) 옆에 스크린.',m:{5:[110,46]},scr:[5,2],dx:{5:[119,30]}},
+    {t:'2번 사이드로',d:'2번은 5번 스크린을 스치며 사이드로 빠진다. X2는 5번에 걸린다.',m:{2:[145,30]},scr:[5,2],dx:{2:[102,52]},mk:[145,30,'사이드']},
     {t:'인바운드 → 2번',d:'3번이 사이드의 2번에게 공을 넣는다.',pass:[3,2]},
-    {t:'2번 → 5번 (45도)',d:'2번이 45도의 5번에게 다시 패스.',pass:[2,5]},
-    {t:'2번 스윙 스크린 세팅',d:'2번이 내려가 3번 앞 수비(X3) 옆에 몸을 붙여 스크린을 건다. X2는 골밑으로 처진다.',m:{2:[111,8]},scr:[2,3],dx:{2:[98,24]}},
-    {t:'3번 코너 · 2번이 X3 끌고 감',d:'3번은 바로 코너로 뛰고, 2번은 X3를 밀면서 반대쪽으로 끌고 간다. X3는 3번을 따라가지 못한다.',m:{3:[145,9,128,-2],2:[97,10]},scr:[2,3],dx:{3:[88,6]},mk:[145,9,'사이드 90도']},
-    {t:'5번 → 3번 · 2번 반대 코너로',d:'45도의 5번이 코너의 3번에게 패스. 2번은 X3 밑으로 빠져 베이스라인을 따라 반대 코너로.',m:{2:[60,6,84,26]},pass:[5,3],mk:[5,10,'반대 코너']},
-    {t:'3점 슛',d:'X3가 뒤늦게 따라오는 사이 3번 캐치 앤 슛. 2번은 반대 코너에 도착.',m:{2:[5,10,30,0]},shot:3,dx:{3:[128,14],2:[54,18]},mk:[5,10,'반대 코너']}
+    {t:'5번 45도로 · 2번 → 5번',d:'스크린 건 5번은 바로 45도로 빠지고, 2번이 5번에게 패스.',m:{5:[126,68]},pass:[2,5],dx:{5:[120,60],2:[136,34,104,36]},mk:[126,68,'45도']},
+    {t:'2번 스윙 스크린 세팅',d:'2번이 베이스라인 쪽으로 내려가 3번 앞 수비(X3)의 코너 쪽 옆에 서서 스크린. X2는 골밑으로 처진다.',m:{2:[109,7]},scr:[2,3],dx:{2:[95,36]}},
+    {t:'3번 코너 · X3 스크린에 걸림',d:'3번은 2번 어깨를 스치며 바로 코너로 빠진다. 2번은 그 자리에서 버티기만(밀면 공격자 파울). X3는 2번에게 걸려 돌아서 간다.',m:{3:[145,9,120,8]},scr:[2,3],dx:{3:[114,19,102,18]},mk:[145,9,'사이드 90도']},
+    {t:'5번 → 3번 · 2번 골밑 롤',d:'45도의 5번이 코너로 빠진 3번에게 패스. 스크린 건 2번은 골밑으로 롤해서 리바운드 자리.',m:{2:[98,22]},pass:[5,3],dx:{3:[128,15]}},
+    {t:'3점 슛',d:'X3가 스크린을 돌아 뒤늦게 달려오는 사이 3번 캐치 앤 슛. 2번은 골밑에서 리바운드.',shot:3,dx:{3:[136,12]}}
    ],
-   pts:['5번이 막히면 기다리지 말고 바로 3점 라인 45도로. 5초 바이얼레이션 주의.','2번: 사이드에서 공을 받으면 바로 45도 5번에게. 그다음 X3 옆에 붙어 스윙 스크린, X3를 밀면서 베이스라인 따라 반대 코너로.','3번은 2번 스크린이 걸리는 순간 코너로 뛴다. 5번은 45도에서 바로 3번에게.']}
+   pts:['5번: 막히면 기다리지 말고 바로 올라가 X2에게 스크린, 그다음 45도로 빠져 2번 패스를 받는다. 5초 바이얼레이션 주의.','2번: 5번 스크린을 타고 사이드로 빠져 인바운드를 받고 바로 45도 5번에게. 그다음 내려가 X3 옆에 스크린. 서서 버티기만, 밀면 공격자 파울. 3번이 지나가면 골밑으로 롤.','3번: 공 넣고 2번 스크린이 걸리는 순간 2번 어깨를 스치며 코너로. 5번은 45도에서 바로 3번에게.']}
  ]},
  {id:'seok',name:'석',tag:'사이드라인',opts:[
   {id:'seok-1',name:'석-1 레이업',dk:[3],start:SS,intro:'오른쪽 사이드라인 인바운드. 3번이 공을 넣고 1번은 탑 쪽, 5번은 볼 쪽 블록, 반대편에 4번(엘보)·2번(사이드 90도).',
@@ -361,7 +362,7 @@ const DEF=[
    pts:['로우는 5번 자리가 뒤·옆, 볼 쪽 뒷선 4번이 바깥에서 같이 막는다.','앞선 2번은 내려와 모으고, 1번은 하이를 지킨다.','로우 스윙 때 반대편 앞선 1번이 가장 멀리 뛴다. 공이 로우에 있을 때부터 반대편을 본다.']}
  ]}
 ];
-const ROS={1:'준섭 진영',2:'기왕 건휘 (석근) (진영)',3:'성호 상우 석근 (태욱)',4:'민택 태욱 (건휘) (성호) (준용)',5:'준용 (민택) (성호)'};
+const ROS={1:'준섭 진영',2:'기왕 건휘 (석근) (진영)',3:'성호 상우 석근 (태욱) (기왕)',4:'민택 태욱 (건휘) (성호) (준용)',5:'준용 (민택) (성호)'};
 const RL={};
 for(const p in ROS)RL[p]=ROS[p].split(' ').map(x=>({n:x.replace(/[()]/g,''),sub:x[0]==='('}));
 
@@ -371,7 +372,7 @@ const SPD=[1,2,.5],RUN=.045;
 const S={tab:'off',last:{off:'wang-1',def:'z32-1'},i:0,u:1,t:0,end:0,run:false,sp:0,showD:true,names:true,flip:false,pick:{}};
 for(const p in RL)S.pick[p]=RL[p][0].n;
 try{const v=JSON.parse(localStorage.getItem('zerod-lineup')||'null');if(v)for(const p in v)if(RL[p]&&RL[p].some(x=>x.n===v[p]))S.pick[p]=v[p]}catch(e){}
-let cur=null,seq=null,fr=[],ch=[],TT=[0],raf=0,last=0,acc=0,akey='',dkeys=[];
+let cur=null,seq=null,fr=[],ch=[],TT=[0],raf=0,last=0,acc=0,akey='',dkeys=[],ALB=[];
 
 const cl=v=>Math.max(0,Math.min(1,v));
 const ez=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
@@ -512,12 +513,18 @@ function zig(p){
 }
 const ln=(p,c,mk)=>{const d=D(p.map(F));return`<path class="halo" d="${d}"/><path class="${c}" d="${d}"${mk?` marker-end="url(#${mk==='r'?'ahr':'ah'})"`:''}/>`};
 function arrows(i){
- if(!N())return'';
+ ALB=[];if(!N())return'';
  const j=Math.max(1,i),s=seq.steps[j-1],f=fr[j-1],t=fr[j],dv=S.tab==='def'||S.showD;let h='';
+ const occ=[...Object.values(t.o),...(dv?(t.d?Object.values(t.d):dkeys.map(k=>dp(j,1,k,bp(j,1).p))):[])].map(F);
+ const pth=[];for(const k in s.m||{})if(f.o[k])pth.push(...pts(f.o[k],s.m[k]).map(F));if(s.pass&&f.o[s.pass[0]])pth.push(...pts(f.o[s.pass[0]],t.o[s.pass[1]]).map(F));
+ const tw=x=>[...x].reduce((a,c)=>a+(c.charCodeAt(0)>0x2000?4.7:2.7),0);
+ const lhit=b=>{if(b[0]<-9||b[2]>159||b[1]<-19||b[3]>109)return 999;let c=0;for(const q of occ){const dx=Math.max(b[0]-q[0],0,q[0]-b[2]),dy=Math.max(b[1]-q[1],0,q[1]-b[3]);if(dx*dx+dy*dy<27)c+=10}for(const q of ALB)if(b[0]<q[2]&&q[0]<b[2]&&b[1]<q[3]&&q[1]<b[3])c+=10;for(const q of pth)if(q[0]>b[0]-.5&&q[0]<b[2]+.5&&q[1]>b[1]-.5&&q[1]<b[3]+.5)c++;return c};
+ const place=(cs,x)=>{const w=tw(x);let best=null,bh=1e9;for(const[cx,cy,an] of cs){const x0=an==='end'?cx-w:an==='start'?cx:cx-w/2,b=[x0-.8,cy-4.2,x0+w+.8,cy+1.4],hh=lhit(b);if(hh<bh){bh=hh;best=[cx,cy,an,b]}if(!hh)break}ALB.push(best[3]);return best};
  if(s.mk)for(const[x,y,l] of (Array.isArray(s.mk[0])?s.mk:[s.mk])){
   const P=F([x,y]),an=P[0]>118?'end':P[0]<32?'start':'middle';
-  const tx=an==='end'?P[0]+5:an==='start'?P[0]-5:P[0];
-  h+=`<circle class="spot" cx="${P[0]}" cy="${P[1]}" r="7"/><text class="lbl" x="${tx}" y="${P[1]+(P[1]<20?14:-10)}" text-anchor="${an}">${l}</text>`;
+  const tx=an==='end'?P[0]+5:an==='start'?P[0]-5:P[0],up=P[1]<20?14:-10;
+  const[lx,ly,la]=place([[tx,P[1]+up,an],[tx,P[1]+(up>0?-10:14),an],[P[0]+9,P[1]+1.6,'start'],[P[0]-9,P[1]+1.6,'end']],l);
+  h+=`<circle class="spot" cx="${P[0]}" cy="${P[1]}" r="7"/><text class="lbl" x="${lx}" y="${ly}" text-anchor="${la}">${l}</text>`;
  }
  if(dv&&f.d&&t.d)for(const k in t.d){const a=f.d[k],b=t.d[k];if(dist(a,b)<4)continue;const p=trim(pts(a,b),5,5.5);if(p)h+=ln(p,'mv',1)}
  if(dv&&!f.d&&s.dx)for(const k in s.dx){if(!(seq.dk?seq.dk.map(String):dkeys).includes(k))continue;const x=s.dx[k],a=dStart(j,k);if(dist(a,x)<4)continue;const p=trim(pts(a,x),5,5.5);if(p)h+=ln(p,'dm','r')}
@@ -528,8 +535,9 @@ function arrows(i){
   h+=ln(p,f.d?'dm':'mv',f.d?'r':1);
  }
  if(s.scr){
-  const[by,fo]=s.scr,P=t.o[by],Q=t.d?t.d[fo]:dp(j,1,fo,bp(j,1).p),L=dist(P,Q)||1,ux=(Q[0]-P[0])/L,uy=(Q[1]-P[1])/L,cx=P[0]+ux*5,cy=P[1]+uy*5,H=F(P),M=F([(P[0]+Q[0])/2,(P[1]+Q[1])/2+14]);
-  h+=`<circle class="hl" cx="${H[0]}" cy="${H[1]}" r="7.4"/>`+ln([[cx-uy*3.6,cy+ux*3.6],[cx+uy*3.6,cy-ux*3.6]],'sc')+`<text class="lbl sl" x="${M[0]}" y="${M[1]}" text-anchor="middle">스크린</text>`;
+  const[by,fo]=s.scr,P=t.o[by],Q=t.d?t.d[fo]:dp(j,1,fo,bp(j,1).p),L=dist(P,Q)||1,ux=(Q[0]-P[0])/L,uy=(Q[1]-P[1])/L,cx=P[0]+ux*5,cy=P[1]+uy*5,H=F(P),M=F([(P[0]+Q[0])/2,(P[1]+Q[1])/2]);
+  const[lx,ly,la]=place([[M[0],M[1]+14,'middle'],[M[0],M[1]-10,'middle'],[H[0]+9.5,H[1]+1.6,'start'],[H[0]-9.5,H[1]+1.6,'end'],[H[0],H[1]+14,'middle'],[H[0],H[1]-10,'middle']],'스크린');
+  h+=`<circle class="hl" cx="${H[0]}" cy="${H[1]}" r="7.4"/>`+ln([[cx-uy*3.6,cy+ux*3.6],[cx+uy*3.6,cy-ux*3.6]],'sc')+`<text class="lbl sl" x="${lx}" y="${ly}" text-anchor="${la}">스크린</text>`;
  }
  if(s.pass){const[a,c]=s.pass,p=trim(pts(f.o[a],t.o[c]),5.5,7);if(p)h+=ln(p,'ps',1)}
  if(s.shot){const A=t.o[s.shot],p=trim(pts(A,[75,16,(A[0]+75)/2,Math.min(A[1],16)-16]),5.5,3.5);if(p)h+=ln(p,'ps',1)}
@@ -568,7 +576,7 @@ function draw(){
  for(const k in fr[0].o){const P=F(op(i,u,k));C.push([P[0],P[1],5,'o'+k])}
  if(dv)for(const k of dkeys){const P=F(dp(i,u,k,b.p));C.push([P[0],P[1],4.6,'d'+k])}
  $('#dl').style.display=dv?'':'none';
- const R=[];for(const c of C){const id=c[3],k=id.slice(1);tr(document.getElementById(id),c);if((id[0]==='o')===off)side(k,c,C.filter(q=>q!==c),R)}
+ const R=ALB.slice();for(const c of C){const id=c[3],k=id.slice(1);tr(document.getElementById(id),c);if((id[0]==='o')===off)side(k,c,C.filter(q=>q!==c),R)}
  tr($('#ball'),F(b.p),1+(b.z||0));
  const s=i?seq.steps[i-1]:null;
  if(s&&s.shot){const w=s.say||'3점 슛!',m=$('#made');if(m.textContent!==w)m.textContent=w}
